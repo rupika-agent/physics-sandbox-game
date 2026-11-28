@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="brand">TUMBLEWORKS</div>
+  <nav id="tools" aria-label="Build tools">
+    <button data-tool="select" data-hint="Drag parts around">Grab <span>1</span></button>
+    <button data-tool="beam" data-hint="Drag from one point to another">Beam <span>2</span></button>
+    <button data-tool="block" data-hint="Click to drop a block">Block <span>3</span></button>
+    <button data-tool="wheel" data-hint="Click to add a wheel">Wheel <span>4</span></button>
+    <button data-tool="balloon" data-hint="Click to float a balloon">Balloon <span>5</span></button>
+    <button data-tool="rocket" data-hint="Click to bolt on a rocket (F to fire)">Rocket <span>6</span></button>
+    <button data-tool="ball" data-hint="Click to drop a heavy steel ball">Ball <span>7</span></button>
+    <button data-tool="spring" data-hint="Drag between two parts">Spring <span>8</span></button>
+    <button data-tool="erase" data-hint="Click a part to remove it">Erase <span>9</span></button>
+  </nav>
+  <div class="actions">
+    <button id="pause-btn" title="Pause (Space)">Pause</button>
+    <button id="quake-btn" title="Shake the yard (Q)">Quake</button>
+    <button id="wind-btn" title="Toggle wind (W)">Wind</button>
+    <button id="clear-btn" title="Clear the yard (Delete)">Clear</button>
+    <button id="sound-btn" class="active" title="Toggle sound">Sound on</button>
+    <button id="help-btn" title="How to play">?</button>
+  </div>
+</header>
+<div id="middle">
+  <aside id="panel">
+    <h2>Challenges</h2>
+    <div class="challenge" id="challenge-tower">
+      <span class="mark">○</span>
+      <div><strong>Tower</strong><div class="progress">0 / 240 px</div>
+      <p>Stack parts up to the SKY LINE.</p></div>
+    </div>
+    <div class="challenge" id="challenge-bridge">
+      <span class="mark">○</span>
+      <div><strong>Bridge</strong><div class="progress">no span yet</div>
+      <p>Span the river without touching the water.</p></div>
+    </div>
+    <div class="challenge" id="challenge-rover">
+      <span class="mark">○</span>
+      <div><strong>Rover</strong><div class="progress">0 px</div>
+      <p>Drive a wheeled build to the FLAG. A/D drives, F fires rockets.</p></div>
+    </div>
+    <h2>Yard</h2>
+    <dl id="stats">
+      <div><dt>Height</dt><dd id="stat-height">0 px</dd></div>
+      <div><dt>Rover</dt><dd id="stat-rover">0 px</dd></div>
+      <div><dt>Parts</dt><dd id="stat-parts">0</dd></div>
+      <div><dt>Score</dt><dd id="stat-score">0</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">0</dd></div>
+    </dl>
+    <p id="hint">Drag parts around</p>
+    <p class="tip">Sticks snap when they bend too far. R rotates a part, Q quakes the yard, W blows wind.</p>
+  </aside>
+  <main id="stage">
+    <canvas id="game"></canvas>
+    <div id="toast" role="status"></div>
+    <div id="title">
+      <h1>TUMBLEWORKS</h1>
+      <p class="tagline">Build it. Break it. Drive it over the river.</p>
+      <p>A physics sandbox: stack beams and blocks into a tower, bridge the
+      river, bolt wheels and rockets onto a cart and drive it to the flag.
+      Everything bends, snaps and tumbles — quake the yard and watch it fall.</p>
+      <ul>
+        <li><strong>Build</strong> — pick a tool (keys 1–9), click or drag on the yard.</li>
+        <li><strong>Drive</strong> — A / D or ← / → spins the wheels, F fires rockets.</li>
+        <li><strong>Break</strong> — Q quakes, W blows wind, the steel ball wrecks.</li>
+      </ul>
+      <button id="start-btn">Start building</button>
+      <p class="fine">Original game · no network · sound is synthesized</p>
+    </div>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

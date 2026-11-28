@@ -1,0 +1,150 @@
+/* Tumbleworks — the yard's own chrome: toolbar, challenge panel, canvas. */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #22303c;
+  color: #22303c;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+button { font: inherit; cursor: pointer; }
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 12px;
+  background: #2c3e50;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 17px;
+  color: #ffd94d;
+  white-space: nowrap;
+}
+#tools { display: flex; gap: 6px; flex-wrap: wrap; }
+#tools button, .actions button {
+  border: 1px solid #4a6178;
+  background: #3a5068;
+  color: #eaf2f8;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#tools button span {
+  opacity: 0.6;
+  font-size: 10px;
+  margin-left: 2px;
+}
+#tools button.active, .actions button.active {
+  background: #ffd94d;
+  border-color: #ffd94d;
+  color: #22303c;
+}
+#tools button:hover, .actions button:hover { border-color: #ffd94d; }
+.actions { display: flex; gap: 6px; margin-left: auto; }
+
+#middle { display: flex; flex: 1 1 auto; min-height: 0; }
+#panel {
+  width: 200px;
+  flex: 0 0 200px;
+  background: #f4efe6;
+  padding: 12px;
+  overflow-y: auto;
+  border-right: 3px solid #d8cdb8;
+}
+#panel h2 {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a5a28;
+}
+.challenge {
+  display: flex;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ddd2bd;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+.challenge.done { border-color: #4caf50; background: #eef7ee; }
+.challenge .mark { font-size: 18px; line-height: 1.2; color: #8a5a28; }
+.challenge.done .mark { color: #4caf50; }
+.challenge strong { font-size: 14px; }
+.challenge .progress { font-size: 12px; color: #5a6b7a; }
+.challenge p { margin: 4px 0 0; font-size: 12px; line-height: 1.35; color: #5a6b7a; }
+#stats { margin: 0 0 10px; }
+#stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px dashed #ddd2bd;
+  font-size: 13px;
+}
+#stats dt { color: #5a6b7a; }
+#stats dd { margin: 0; font-weight: 700; }
+#hint { font-size: 13px; font-weight: 600; color: #2c6e9b; min-height: 18px; }
+.tip { font-size: 12px; line-height: 1.45; color: #7a6a55; }
+
+#stage { position: relative; flex: 1 1 auto; min-width: 0; }
+#game { display: block; width: 100%; height: 100%; touch-action: none; }
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  background: rgba(34, 48, 60, 0.85);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(34, 48, 60, 0.72);
+  color: #fff;
+  padding: 24px;
+}
+#title.hidden { display: none; }
+#title h1 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: 0.14em;
+  color: #ffd94d;
+}
+#title .tagline { font-size: 17px; font-weight: 600; margin: 6px 0 12px; }
+#title p { max-width: 560px; line-height: 1.5; margin: 6px 0; }
+#title ul { text-align: left; line-height: 1.7; margin: 8px 0 16px; }
+#start-btn {
+  background: #ffd94d;
+  border: none;
+  color: #22303c;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 12px 28px;
+  border-radius: 10px;
+}
+#start-btn:hover { background: #ffe47e; }
+#title .fine { font-size: 12px; opacity: 0.7; }
